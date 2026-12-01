@@ -119,7 +119,7 @@ public sealed class ExperimentManager : MonoBehaviour
         if (videoScreen != null)
             mediaReadyDspTime = videoScreen.ScheduleTrial(activeScenario.SceneType, scheduler.LastVisualDspTime,
                 DspEventScheduler.OffsetsMilliseconds[offsetIndex], activeScenario.EventAudioSource,
-                !blind);
+                true);
         trialInProgress = true;
         trialReadyDspTime = Math.Max(scheduler.LastVisualDspTime + 2.5, mediaReadyDspTime);
         status = blind ? "Trial playing..." :
